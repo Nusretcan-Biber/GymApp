@@ -13,7 +13,7 @@ const TABS = [
 function BottomNav() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const { qrOpen } = useUI()
+  const { qrOpen, scrollToTop } = useUI()
 
   if (qrOpen) return null
 
@@ -21,17 +21,27 @@ function BottomNav() {
     <nav className="absolute bottom-0 left-0 right-0 h-16 bg-white border-t border-gray-200 flex items-stretch z-40">
       {TABS.map(({ label, path, icon: Icon }) => {
         const active = pathname === path || pathname.startsWith(path + '/')
+        const handleClick = () => {
+          if (active) {
+            scrollToTop()
+          } else {
+            navigate(path)
+          }
+        }
         return (
           <button
             key={path}
             type="button"
-            onClick={() => navigate(path)}
-            className={`flex-1 flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors ${
+            onClick={handleClick}
+            className={`relative flex-1 flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors duration-200 ${
               active ? 'text-accent' : 'text-textsub hover:text-textmain'
             }`}
           >
             <Icon className="w-6 h-6" />
             <span className="text-[10px] font-medium">{label}</span>
+            {active && (
+              <span className="absolute bottom-1.5 w-1.5 h-1.5 rounded-full bg-accent" />
+            )}
           </button>
         )
       })}
