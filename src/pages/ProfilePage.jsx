@@ -150,10 +150,10 @@ function ProfilePage() {
 
         {/* Şifremi Değiştir */}
         <Button
-          variant="outline"
+          variant="outlineAccent"
           full
           onClick={() => setPwSheetOpen(true)}
-          className="mt-4 border-accent text-accent flex items-center justify-center gap-2"
+          className="mt-4 flex items-center justify-center gap-2"
         >
           <Lock className="w-5 h-5" />
           Şifremi Değiştir

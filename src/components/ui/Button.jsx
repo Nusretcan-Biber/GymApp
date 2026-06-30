@@ -2,6 +2,8 @@ const VARIANTS = {
   primary: 'bg-accent text-white hover:opacity-90 active:opacity-80',
   outline:
     'bg-white text-textmain border border-disabled hover:bg-surface active:bg-surface',
+  outlineAccent:
+    'bg-white text-accent border border-accent hover:bg-accent/5 active:bg-accent/10',
   danger: 'bg-danger text-white hover:opacity-90 active:opacity-80',
 }
 
