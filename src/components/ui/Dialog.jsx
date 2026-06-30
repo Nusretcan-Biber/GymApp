@@ -24,7 +24,7 @@ function Dialog({
         {title && (
           <h2 className="text-lg font-semibold text-textmain">{title}</h2>
         )}
-        {body && <p className="mt-2 text-sm text-textsub">{body}</p>}
+        {body && <div className="mt-2 text-sm text-textsub">{body}</div>}
 
         <div className="mt-5 flex gap-3">
           <Button variant="outline" full onClick={onCancel}>

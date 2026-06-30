@@ -38,7 +38,7 @@ function QRPage() {
 
         <div className="mt-6 flex flex-col items-center">
           <h2 className="text-[22px] font-semibold text-white">{qrInfo.fullName}</h2>
-          <p className="text-lg text-[#AAAACC]">{qrInfo.memberNo}</p>
+          <p className="text-lg font-semibold text-[#AAAACC]">{qrInfo.memberNo}</p>
 
           {qrInfo.status === 'AKTİF' && (
             <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-success px-3 py-1 text-xs font-bold text-white">

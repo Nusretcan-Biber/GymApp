@@ -11,11 +11,14 @@ const TR_DAYS = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma
 /**
  * ISO tarih ("2025-01-01") → "1 Ocak 2025" veya withWeekday ile "1 Ocak 2025 — Çarşamba".
  */
-export function formatDateTR(isoDate, withWeekday = false) {
+export function formatDateTR(isoDate, withWeekday = false, withYear = true) {
   if (!isoDate) return '';
   const [year, month, day] = isoDate.split('-').map(Number);
   const date = new Date(year, month - 1, day);
-  const base = `${day} ${TR_MONTHS[month - 1]} ${year}`;
+  const dd = String(day).padStart(2, '0');
+  const base = withYear
+    ? `${dd} ${TR_MONTHS[month - 1]} ${year}`
+    : `${dd} ${TR_MONTHS[month - 1]}`;
   return withWeekday ? `${base} — ${TR_DAYS[date.getDay()]}` : base;
 }
 

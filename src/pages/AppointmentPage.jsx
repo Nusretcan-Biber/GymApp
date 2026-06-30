@@ -75,7 +75,9 @@ function AppointmentPage() {
         {/* Saat slotları */}
         <section className={selectedDate ? '' : 'opacity-50'}>
           <h2 className="mb-3 text-base font-semibold text-textmain">
-            {selectedDate ? `Saat Seçin (${dateTR})` : 'Saat Seçin'}
+            {selectedDate
+              ? `Saat Seçin (${formatDateTR(selectedDate, false, false)})`
+              : 'Saat Seçin'}
           </h2>
           <div className="grid grid-cols-4 gap-1">
             {TIME_SLOTS.map((slot) => {
@@ -149,7 +151,12 @@ function AppointmentPage() {
       <Dialog
         open={confirmOpen}
         title="Randevunuzu Onaylayın"
-        body={`${dateTR} · ${selectedSlot ?? ''}`}
+        body={
+          <>
+            <span className="block">Tarih: {dateTR}</span>
+            <span className="block">Saat: {selectedSlot ?? ''}</span>
+          </>
+        }
         cancelText="İptal"
         confirmText="Oluştur"
         onCancel={() => setConfirmOpen(false)}
