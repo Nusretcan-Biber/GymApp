@@ -1,12 +1,12 @@
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Home, Dumbbell, Ruler, Activity, User } from 'lucide-react'
+import { Home, Dumbbell, Ruler, CalendarDays, User } from 'lucide-react'
 import { useUI } from '../context/UIContext'
 
 const TABS = [
   { label: 'Ana Sayfa', path: '/home', icon: Home },
   { label: 'Antrenman', path: '/training', icon: Dumbbell },
   { label: 'Ölçümler', path: '/measurements', icon: Ruler },
-  { label: 'Aktiflik', path: '/activity', icon: Activity },
+  { label: 'Aktiflik', path: '/activity', icon: CalendarDays },
   { label: 'Profil', path: '/profile', icon: User },
 ]
 
