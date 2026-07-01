@@ -190,16 +190,24 @@ function ProfilePage() {
           </div>
         </Card>
 
-        {/* Eğitmen (salt okunur) */}
+        {/* Antrenör (salt okunur) */}
         <Card className="mt-4">
+          <h3 className="text-base font-semibold text-textmain mb-3">Antrenörüm</h3>
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-surface shrink-0">
-              <User className="w-6 h-6 text-textsub" />
+            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-surface overflow-hidden shrink-0">
+              {user.trainer.avatar ? (
+                <img
+                  src={user.trainer.avatar}
+                  alt={user.trainer.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <User className="w-6 h-6 text-textsub" />
+              )}
             </div>
-            <div className="min-w-0">
-              <h3 className="text-base font-semibold text-textmain">{user.trainer.name}</h3>
-              <p className="text-sm text-textsub">{user.trainer.specialty}</p>
-            </div>
+            <span className="text-base font-semibold text-textmain min-w-0">
+              {user.trainer.name}
+            </span>
           </div>
         </Card>
 
