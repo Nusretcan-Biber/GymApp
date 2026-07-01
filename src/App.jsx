@@ -31,7 +31,7 @@ function AnimatedRoutes() {
         animate="animate"
         exit="exit"
         transition={{ duration: 0.25 }}
-        className="min-h-full"
+        className="h-full"
       >
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Navigate to="/home" replace />} />
@@ -55,11 +55,11 @@ function App() {
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <div
-        className="relative bg-surface overflow-hidden"
+        className="relative bg-base overflow-hidden"
         style={{ width: '390px', height: '844px', maxHeight: '100vh' }}
       >
         <UIProvider>
-          <div id="app-scroll" className="absolute inset-0 bottom-16 overflow-y-auto bg-surface">
+          <div id="app-scroll" className="absolute inset-0 bottom-16 overflow-y-auto bg-base">
             <AnimatedRoutes />
           </div>
           <BottomNav />

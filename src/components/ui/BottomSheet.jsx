@@ -14,7 +14,7 @@ function BottomSheet({ open, title, children, onClose }) {
           onClick={onClose}
         >
           <motion.div
-            className="absolute bottom-0 left-0 right-0 bg-white rounded-t-xl p-4 max-h-[85%] overflow-y-auto"
+            className="glass-strong absolute bottom-0 left-0 right-0 rounded-t-2xl p-4 max-h-[85%] overflow-y-auto"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
@@ -22,12 +22,12 @@ function BottomSheet({ open, title, children, onClose }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-semibold text-textmain">{title}</h2>
+              <h2 className="text-lg font-semibold text-white">{title}</h2>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Kapat"
-                className="flex items-center justify-center w-11 h-11 -mr-2 text-textsub hover:text-textmain cursor-pointer transition-colors duration-200"
+                className="flex items-center justify-center w-11 h-11 -mr-2 text-white/70 hover:text-white cursor-pointer transition-colors duration-200"
               >
                 <X className="w-6 h-6" />
               </button>

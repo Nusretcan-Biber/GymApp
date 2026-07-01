@@ -18,7 +18,7 @@ function BottomNav() {
   if (qrOpen) return null
 
   return (
-    <nav className="absolute bottom-0 left-0 right-0 h-16 bg-white border-t border-gray-200 flex items-stretch z-40">
+    <nav className="absolute bottom-0 left-0 right-0 h-16 bg-base/80 backdrop-blur-xl border-t border-white/10 flex items-stretch z-40">
       {TABS.map(({ label, path, icon: Icon }) => {
         const active = pathname === path || pathname.startsWith(path + '/')
         const handleClick = () => {
@@ -34,7 +34,7 @@ function BottomNav() {
             type="button"
             onClick={handleClick}
             className={`relative flex-1 flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors duration-200 ${
-              active ? 'text-accent' : 'text-textsub hover:text-textmain'
+              active ? 'text-accent' : 'text-white/50 hover:text-white'
             }`}
           >
             <Icon className="w-6 h-6" />

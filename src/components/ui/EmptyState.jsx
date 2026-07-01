@@ -4,13 +4,13 @@ function EmptyState({ icon: Icon, title, description, action, className = '' }) 
       className={`flex flex-col items-center justify-center text-center px-6 py-10 ${className}`}
     >
       {Icon && (
-        <div className="mb-4 text-textsub">
+        <div className="mb-4 text-white/40">
           <Icon className="w-12 h-12" />
         </div>
       )}
-      {title && <h3 className="text-lg font-semibold text-textmain">{title}</h3>}
+      {title && <h3 className="text-lg font-semibold text-white">{title}</h3>}
       {description && (
-        <p className="mt-1 text-sm text-textsub">{description}</p>
+        <p className="mt-1 text-sm text-white/60">{description}</p>
       )}
       {action && <div className="mt-5">{action}</div>}
     </div>

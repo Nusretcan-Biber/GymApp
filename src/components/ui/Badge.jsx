@@ -1,9 +1,9 @@
 const TONES = {
-  success: 'bg-success/10 text-success',
-  muted: 'bg-textsub/10 text-textsub',
-  warning: 'bg-warning/10 text-warning',
-  danger: 'bg-danger/10 text-danger',
-  info: 'bg-[#EBF5FB] text-[#2E86C1]',
+  success: 'bg-emerald-400/15 text-emerald-300',
+  muted: 'bg-white/10 text-white/60',
+  warning: 'bg-amber-400/15 text-amber-300',
+  danger: 'bg-red-400/15 text-red-300',
+  info: 'bg-sky-400/15 text-sky-300',
 }
 
 function Badge({ tone = 'muted', children, className = '' }) {

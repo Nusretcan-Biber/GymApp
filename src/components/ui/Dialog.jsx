@@ -18,13 +18,13 @@ function Dialog({
       onClick={onCancel}
     >
       <div
-        className="w-full max-w-xs bg-white rounded-xl p-5 shadow-lg"
+        className="glass-strong w-full max-w-xs p-5"
         onClick={(e) => e.stopPropagation()}
       >
         {title && (
-          <h2 className="text-lg font-semibold text-textmain">{title}</h2>
+          <h2 className="text-lg font-semibold text-white">{title}</h2>
         )}
-        {body && <div className="mt-2 text-sm text-textsub">{body}</div>}
+        {body && <div className="mt-2 text-sm text-white/70">{body}</div>}
 
         <div className="mt-5 flex gap-3">
           <Button variant="outline" full onClick={onCancel}>

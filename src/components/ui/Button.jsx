@@ -1,9 +1,9 @@
 const VARIANTS = {
   primary: 'bg-accent text-white hover:opacity-90 active:opacity-80',
   outline:
-    'bg-white text-textmain border border-disabled hover:bg-surface active:bg-surface',
+    'border border-white/20 text-white hover:bg-white/10 active:bg-white/10',
   outlineAccent:
-    'bg-white text-accent border border-accent hover:bg-accent/5 active:bg-accent/10',
+    'border border-accent text-accent hover:bg-accent/10 active:bg-accent/10',
   danger: 'bg-danger text-white hover:opacity-90 active:opacity-80',
 }
 
@@ -17,7 +17,7 @@ function Button({
   children,
 }) {
   const variantClasses = disabled
-    ? 'bg-disabled text-white cursor-not-allowed'
+    ? 'bg-white/10 text-white/40 cursor-not-allowed'
     : `${VARIANTS[variant] || VARIANTS.primary} cursor-pointer`
 
   return (

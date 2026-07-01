@@ -4,8 +4,8 @@ function Card({ onClick, className = '', children }) {
   return (
     <div
       onClick={onClick}
-      className={`bg-white rounded-xl p-4 shadow-sm transition-colors duration-200 ${
-        clickable ? 'cursor-pointer hover:bg-surface active:bg-surface' : ''
+      className={`glass p-4 transition-colors duration-200 ${
+        clickable ? 'cursor-pointer hover:bg-white/15 active:bg-white/15' : ''
       } ${className}`}
     >
       {children}
