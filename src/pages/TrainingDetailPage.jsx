@@ -68,7 +68,7 @@ function TrainingDetailPage() {
           {/* Özet banner — cam-koyu */}
           <div className="glass-strong rounded-2xl p-4">
             <div className="flex items-start justify-between gap-2">
-              <h2 className="text-[22px] font-semibold text-white">
+              <h2 className="min-w-0 text-[1.375rem] font-semibold text-white">
                 {program.name}
               </h2>
               <Badge tone={isActive ? 'success' : 'muted'}>
@@ -102,7 +102,7 @@ function TrainingDetailPage() {
                     type="button"
                     whileTap={tap}
                     onClick={() => setSelectedDay(d.dayNo)}
-                    className={`h-11 rounded-full px-4 whitespace-nowrap cursor-pointer transition-colors duration-200 ${
+                    className={`h-11 min-h-[44px] rounded-full px-4 whitespace-nowrap cursor-pointer transition-colors duration-200 ${
                       active
                         ? 'bg-accent text-white'
                         : 'bg-white/10 text-white/60 hover:bg-white/15'
@@ -135,7 +135,7 @@ function TrainingDetailPage() {
                           {ex.name.charAt(0)}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="text-lg font-semibold text-white">
+                          <h3 className="text-lg font-semibold text-white truncate">
                             {ex.name}
                           </h3>
                           <p className="text-sm text-white/60">

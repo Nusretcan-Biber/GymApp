@@ -52,7 +52,7 @@ function Heatmap({ monthKey, activeDays, sessions, today, activeCell, onCellClic
       <div className="grid grid-cols-7 gap-1">
         {cells.map((d, idx) => {
           if (d === null) {
-            return <div key={`empty-${idx}`} className="w-8 h-8 aspect-square" />
+            return <div key={`empty-${idx}`} className="aspect-square" />
           }
 
           const cellDate = new Date(year, monthIdx, d)
@@ -86,7 +86,7 @@ function Heatmap({ monthKey, activeDays, sessions, today, activeCell, onCellClic
                 type="button"
                 onClick={() => onCellClick(d)}
                 aria-label={formatDateTR(dateStr)}
-                className={`w-8 h-8 aspect-square rounded cursor-pointer transition-transform duration-200 hover:scale-110 flex items-center justify-center text-xs font-medium ${bg} ${border}`}
+                className={`w-full aspect-square rounded cursor-pointer transition-transform duration-200 hover:scale-110 flex items-center justify-center text-xs font-medium ${bg} ${border}`}
               >
                 {d}
               </button>

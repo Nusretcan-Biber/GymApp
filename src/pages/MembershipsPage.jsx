@@ -38,7 +38,7 @@ function MembershipsPage() {
           <div className="bg-accent/85 backdrop-blur border border-white/25 rounded-2xl p-4">
             <div className="flex items-center gap-2">
               <Crown className="w-5 h-5 shrink-0 text-white" />
-              <span className="font-semibold text-white">{activePackage.name}</span>
+              <span className="font-semibold text-white min-w-0 truncate">{activePackage.name}</span>
             </div>
 
             <div className="mt-3 space-y-0.5 text-sm text-white/90">
@@ -71,7 +71,7 @@ function MembershipsPage() {
               <motion.div key={pkg.id} variants={item} whileTap={tap}>
                 <Card onClick={() => setSheetPackage(pkg)} className="relative">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-semibold text-white">{pkg.name}</h3>
+                    <h3 className="font-semibold text-white min-w-0 truncate">{pkg.name}</h3>
                     {pkg.popular && (
                       <Badge tone="warning">
                         <Star className="w-3.5 h-3.5 mr-1" />

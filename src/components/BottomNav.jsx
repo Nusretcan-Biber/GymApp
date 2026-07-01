@@ -26,7 +26,7 @@ function BottomNav() {
       className="absolute bottom-0 left-0 right-0 z-40 px-4 pt-2 pointer-events-none"
       style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
     >
-      <nav className="pointer-events-auto flex items-stretch h-[62px] rounded-[24px] bg-white/[0.08] backdrop-blur-2xl border border-white/15 shadow-[0_10px_36px_-6px_rgba(0,0,0,0.7)]">
+      <nav className="pointer-events-auto flex items-stretch h-[3.875rem] rounded-[24px] bg-white/[0.08] backdrop-blur-2xl border border-white/15 shadow-[0_10px_36px_-6px_rgba(0,0,0,0.7)]">
         {TABS.map(({ label, path, icon: Icon }) => {
           const active = pathname === path || pathname.startsWith(path + '/')
           const handleClick = () => {
@@ -53,14 +53,14 @@ function BottomNav() {
                 />
               )}
               <Icon
-                className={`relative w-[22px] h-[22px] transition-colors duration-200 ${
+                className={`relative w-[1.375rem] h-[1.375rem] transition-colors duration-200 ${
                   active
                     ? 'text-accent drop-shadow-[0_0_6px_rgba(124,92,255,0.7)]'
                     : 'text-white/45'
                 }`}
               />
               <span
-                className={`relative text-[10px] font-semibold tracking-tight transition-colors duration-200 ${
+                className={`relative whitespace-nowrap text-[0.625rem] font-semibold tracking-tight transition-colors duration-200 ${
                   active ? 'text-white' : 'text-white/45'
                 }`}
               >

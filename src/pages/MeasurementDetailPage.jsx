@@ -69,7 +69,7 @@ function MeasurementDetailPage() {
               <button
                 type="button"
                 onClick={() => navigate('/measurements')}
-                className="h-11 px-5 rounded-full bg-accent text-white font-semibold cursor-pointer hover:opacity-90 transition-opacity duration-200"
+                className="h-11 min-h-[44px] px-5 rounded-full bg-accent text-white font-semibold cursor-pointer hover:opacity-90 transition-opacity duration-200"
               >
                 Ölçümlerime Dön
               </button>
@@ -98,7 +98,7 @@ function MeasurementDetailPage() {
       type="button"
       onClick={() => toast('Paylaşım hazırlanıyor...')}
       aria-label="Paylaş"
-      className="flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-200 hover:bg-white/10"
+      className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full cursor-pointer transition-colors duration-200 hover:bg-white/10"
     >
       <Share2 className="w-6 h-6" />
     </button>
@@ -138,7 +138,7 @@ function MeasurementDetailPage() {
             {weight && (
               <div className="mt-3 flex items-center gap-2">
                 <Scale className="w-7 h-7 text-accent" />
-                <span className="text-[28px] font-bold text-accent">
+                <span className="text-[1.75rem] font-bold text-accent">
                   <Counter
                     end={weight.value}
                     decimals={Number.isInteger(weight.value) ? 0 : 1}
@@ -161,7 +161,7 @@ function MeasurementDetailPage() {
               type="button"
               whileTap={tap}
               onClick={() => changeView('A')}
-              className={`flex-1 h-11 rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
+              className={`flex-1 h-11 min-h-[44px] rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
                 view === 'A' ? 'bg-accent text-white' : 'text-white/60'
               }`}
             >
@@ -171,7 +171,7 @@ function MeasurementDetailPage() {
               type="button"
               whileTap={tap}
               onClick={() => changeView('B')}
-              className={`flex-1 h-11 rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
+              className={`flex-1 h-11 min-h-[44px] rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
                 view === 'B' ? 'bg-accent text-white' : 'text-white/60'
               }`}
             >
@@ -217,7 +217,7 @@ function MeasurementDetailPage() {
                     setSide('anterior')
                     setActivePoint(null)
                   }}
-                  className={`flex-1 h-11 rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
+                  className={`flex-1 h-11 min-h-[44px] rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
                     side === 'anterior' ? 'bg-accent text-white' : 'text-white/60'
                   }`}
                 >
@@ -230,7 +230,7 @@ function MeasurementDetailPage() {
                     setSide('posterior')
                     setActivePoint(null)
                   }}
-                  className={`flex-1 h-11 rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
+                  className={`flex-1 h-11 min-h-[44px] rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
                     side === 'posterior' ? 'bg-accent text-white' : 'text-white/60'
                   }`}
                 >

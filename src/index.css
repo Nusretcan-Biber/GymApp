@@ -36,6 +36,17 @@
   #root {
     height: 100%;
   }
+  /* Akışkan root font-size — mobil maket 390px'te tam 16px (16 ÷ 390 = 4.1vw).
+     rem KULLANMA (dairesel bağımlılık): min/max px, orta değer vw. */
+  html {
+    font-size: clamp(13px, 4.1vw, 17px);
+  }
+  /* Masaüstü maket sabitlemesi */
+  @media (min-width: 640px) {
+    html {
+      font-size: 16px;
+    }
+  }
   body {
     background-color: rgb(var(--c-base));
   }

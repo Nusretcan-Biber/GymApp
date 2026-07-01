@@ -55,7 +55,7 @@ function App() {
   return (
     <div className="flex justify-center items-center min-h-[100dvh] bg-base sm:bg-gray-100">
       {/* Mobilde ekranı tam doldurur (w-full + 100dvh); sm+ masaüstünde telefon maketi. */}
-      <div className="relative bg-base overflow-hidden w-full h-[100dvh] sm:w-[390px] sm:h-[844px] sm:max-h-[100vh] sm:rounded-[2.25rem] sm:shadow-2xl">
+      <div className="@container relative bg-base overflow-hidden w-full h-[100dvh] sm:w-[390px] sm:h-[844px] sm:max-h-[100vh] sm:rounded-[2.25rem] sm:shadow-2xl">
         <UIProvider>
           <div
             id="app-scroll"

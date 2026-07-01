@@ -57,7 +57,7 @@ function Calendar({ selectedDate, onSelect }) {
           type="button"
           onClick={prevMonth}
           aria-label="Önceki ay"
-          className="flex items-center justify-center w-11 h-11 rounded-full text-white/70 cursor-pointer transition-colors duration-200 hover:bg-white/10"
+          className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full text-white/70 cursor-pointer transition-colors duration-200 hover:bg-white/10"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -68,7 +68,7 @@ function Calendar({ selectedDate, onSelect }) {
           type="button"
           onClick={nextMonth}
           aria-label="Sonraki ay"
-          className="flex items-center justify-center w-11 h-11 rounded-full text-white/70 cursor-pointer transition-colors duration-200 hover:bg-white/10"
+          className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full text-white/70 cursor-pointer transition-colors duration-200 hover:bg-white/10"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
@@ -88,7 +88,7 @@ function Calendar({ selectedDate, onSelect }) {
         {cells.map((d, idx) => {
           if (d === null) {
             // Ay başındaki boş hücreler.
-            return <div key={`empty-${idx}`} className="h-11" />
+            return <div key={`empty-${idx}`} className="h-11 min-h-[44px]" />
           }
 
           const cellDate = new Date(view.year, view.month, d)
@@ -118,7 +118,7 @@ function Calendar({ selectedDate, onSelect }) {
                 if (!isPast) onSelect(dateStr)
               }}
               whileTap={tap}
-              className={`h-11 flex items-center justify-center rounded-lg text-sm font-medium transition-colors duration-200 ${cls}`}
+              className={`h-11 min-h-[44px] flex items-center justify-center rounded-lg text-sm font-medium transition-colors duration-200 ${cls}`}
             >
               {d}
             </motion.button>

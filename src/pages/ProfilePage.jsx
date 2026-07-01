@@ -23,7 +23,7 @@ const initialForm = {
 
 // Koyu-cam input sınıfı (AURORA)
 const darkInput =
-  'w-full h-11 px-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40 outline-none focus:ring-1 focus:ring-accent focus:border-accent'
+  'w-full h-11 min-h-[44px] px-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/40 outline-none focus:ring-1 focus:ring-accent focus:border-accent'
 
 function ProfilePage() {
   const navigate = useNavigate()
@@ -71,7 +71,7 @@ function ProfilePage() {
       type="button"
       aria-label="Düzenle"
       onClick={() => setEditing(true)}
-      className="flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-200 text-white hover:bg-white/10"
+      className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full cursor-pointer transition-colors duration-200 text-white hover:bg-white/10"
     >
       <Pencil className="w-5 h-5" />
     </button>

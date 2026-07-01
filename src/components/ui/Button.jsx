@@ -25,7 +25,7 @@ function Button({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`h-12 px-4 rounded-xl font-semibold transition-colors duration-200 ${
+      className={`h-12 min-h-[44px] px-4 rounded-xl font-semibold transition-colors duration-200 ${
         full ? 'w-full' : ''
       } ${variantClasses} ${className}`}
     >

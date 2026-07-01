@@ -55,7 +55,7 @@ function MeasurementsPage() {
       type="button"
       onClick={() => toast('Excel dosyası hazırlanıyor...')}
       aria-label="Excel olarak dışa aktar"
-      className="flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-200 hover:bg-white/10"
+      className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full cursor-pointer transition-colors duration-200 hover:bg-white/10"
     >
       <FileSpreadsheet className="w-6 h-6" />
     </button>
@@ -81,7 +81,7 @@ function MeasurementsPage() {
                 onChange={(e) => setStartDate(e.target.value)}
                 aria-label="Başlangıç tarihi"
                 style={{ colorScheme: 'dark' }}
-                className="w-full h-11 rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
+                className="w-full h-11 min-h-[44px] rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </div>
             <div className="flex-1 min-w-0">
@@ -92,7 +92,7 @@ function MeasurementsPage() {
                 onChange={(e) => setEndDate(e.target.value)}
                 aria-label="Bitiş tarihi"
                 style={{ colorScheme: 'dark' }}
-                className="w-full h-11 rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
+                className="w-full h-11 min-h-[44px] rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </div>
             <div className="flex items-center justify-center w-11 h-11 rounded-lg bg-white/10 text-white/60">
@@ -120,7 +120,7 @@ function MeasurementsPage() {
                 <button
                   type="button"
                   onClick={goToAppointment}
-                  className="h-11 px-5 rounded-full bg-accent text-white font-semibold cursor-pointer hover:opacity-90 transition-opacity duration-200"
+                  className="h-11 min-h-[44px] px-5 rounded-full bg-accent text-white font-semibold cursor-pointer hover:opacity-90 transition-opacity duration-200"
                 >
                   Ölçüm Randevusu Al
                 </button>
@@ -134,7 +134,7 @@ function MeasurementsPage() {
               <button
                 type="button"
                 onClick={clearFilter}
-                className="mt-5 h-11 px-5 rounded-full bg-accent text-white font-semibold cursor-pointer hover:opacity-90 transition-opacity duration-200"
+                className="mt-5 h-11 min-h-[44px] px-5 rounded-full bg-accent text-white font-semibold cursor-pointer hover:opacity-90 transition-opacity duration-200"
               >
                 Filtreyi Temizle
               </button>
@@ -155,7 +155,7 @@ function MeasurementsPage() {
                     <Card onClick={() => navigate(`/measurements/${m.id}`)}>
                       <div className="flex items-center gap-2 text-white">
                         <Calendar className="w-5 h-5 text-white/60" />
-                        <h3 className="text-lg font-semibold">{m.dateLabel}</h3>
+                        <h3 className="text-lg font-semibold min-w-0 truncate">{m.dateLabel}</h3>
                       </div>
 
                       <div className="mt-2 flex items-center gap-2">
@@ -210,7 +210,7 @@ function MeasurementsPage() {
           <button
             type="button"
             onClick={goToAppointment}
-            className="absolute bottom-20 right-4 z-40 bg-accent text-white rounded-full h-14 px-5 shadow-lg flex items-center gap-2 cursor-pointer hover:opacity-90 transition-opacity duration-200"
+            className="absolute bottom-[calc(9rem+env(safe-area-inset-bottom))] right-4 z-40 bg-accent text-white rounded-full h-14 px-5 shadow-lg flex items-center gap-2 cursor-pointer hover:opacity-90 transition-opacity duration-200"
           >
             <Calendar className="w-5 h-5" />
             <span className="font-semibold">Randevu Al</span>

@@ -42,7 +42,7 @@ function HomePage() {
               aria-label="Bildirimler"
               whileTap={{ scale: 0.9 }}
               onClick={() => toast('Yeni bildirim yok')}
-              className="glass flex items-center justify-center w-11 h-11 rounded-full cursor-pointer"
+              className="glass flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full cursor-pointer"
             >
               <Bell className="w-6 h-6 text-white" />
             </motion.button>
@@ -51,7 +51,7 @@ function HomePage() {
               aria-label="Profil"
               whileTap={{ scale: 0.9 }}
               onClick={() => navigate('/profile')}
-              className="glass flex items-center justify-center w-11 h-11 rounded-full cursor-pointer ring-2 ring-accent"
+              className="glass flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full cursor-pointer ring-2 ring-accent"
             >
               <User className="w-6 h-6 text-white" />
             </motion.button>
@@ -70,7 +70,7 @@ function HomePage() {
           whileTap={tap}
           role="button"
           onClick={openQR}
-          className="mt-5 flex items-center gap-3 h-[96px] px-4 rounded-2xl cursor-pointer bg-accent/85 backdrop-blur-xl border border-white/25 shadow-xl shadow-accent/40"
+          className="mt-5 flex items-center gap-3 h-[6rem] px-4 rounded-2xl cursor-pointer bg-accent/85 backdrop-blur-xl border border-white/25 shadow-xl shadow-accent/40"
         >
           <motion.div
             animate={{ scale: [1, 1.12, 1] }}
@@ -81,7 +81,7 @@ function HomePage() {
           </motion.div>
           <div className="flex-1 min-w-0">
             <p className="text-white font-bold text-lg">QR Kodunu Göster</p>
-            <p className="text-white/90 text-[13px]">Turnikeden giriş için tıkla</p>
+            <p className="text-white/90 text-[0.8125rem]">Turnikeden giriş için tıkla</p>
           </div>
           <ChevronRight className="w-7 h-7 text-white shrink-0" />
         </motion.div>
@@ -97,12 +97,12 @@ function HomePage() {
           >
             <div className="flex items-center gap-1.5 text-white/60">
               <Dumbbell className="w-4 h-4" />
-              <span className="text-[11px] font-bold uppercase tracking-wider">Antrenman</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wider">Antrenman</span>
             </div>
             <p className="text-sm font-semibold text-white leading-tight line-clamp-2 mt-1">
               {activeProgram.name}
             </p>
-            <p className="text-[12px] text-white/60 mt-0.5">
+            <p className="text-[0.75rem] text-white/60 mt-0.5">
               Gün {activeProgram.completedDays}/{activeProgram.totalDays}
             </p>
             <div className="mt-auto pt-3">
@@ -119,16 +119,16 @@ function HomePage() {
           >
             <div className="flex items-center gap-1.5 text-white/60">
               <Ruler className="w-4 h-4" />
-              <span className="text-[11px] font-bold uppercase tracking-wider">Ölçüm</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wider">Ölçüm</span>
             </div>
-            <p className="text-[12px] text-white/60 mt-1">Vücut Ağırlığı</p>
+            <p className="text-[0.75rem] text-white/60 mt-1">Vücut Ağırlığı</p>
             <div className="flex items-baseline gap-1 mt-0.5">
               <span className="text-2xl font-bold text-white">
                 <Counter end={weightVal} decimals={Number.isInteger(weightVal) ? 0 : 1} />
               </span>
               <span className="text-sm font-semibold text-white/60">kg</span>
             </div>
-            <p className="text-[12px] text-white/60 mt-0.5">{latestMeasurement?.dateLabel}</p>
+            <p className="text-[0.75rem] text-white/60 mt-0.5">{latestMeasurement?.dateLabel}</p>
             <div className="mt-auto pt-3">
               <button
                 type="button"
@@ -136,7 +136,7 @@ function HomePage() {
                   e.stopPropagation()
                   navigate('/measurements/appointment')
                 }}
-                className="text-accent text-[13px] font-semibold cursor-pointer"
+                className="text-accent text-[0.8125rem] font-semibold cursor-pointer"
               >
                 Randevu Al
               </button>
@@ -152,7 +152,7 @@ function HomePage() {
           >
             <div className="flex items-center gap-1.5 text-white/60">
               <Crown className="w-4 h-4" />
-              <span className="text-[11px] font-bold uppercase tracking-wider">Üyelik</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wider">Üyelik</span>
             </div>
             <p className="text-sm font-semibold text-white leading-tight line-clamp-2 mt-1">
               {activePackage.name}
@@ -162,7 +162,7 @@ function HomePage() {
                 <span className="text-2xl font-bold">
                   <Counter end={daysLeft} />
                 </span>
-                <span className="text-[12px] font-semibold">gün kaldı</span>
+                <span className="text-[0.75rem] font-semibold">gün kaldı</span>
               </div>
             </div>
           </motion.div>
@@ -176,7 +176,7 @@ function HomePage() {
           >
             <div className="flex items-center gap-1.5 text-white/60">
               <Flame className="w-4 h-4" />
-              <span className="text-[11px] font-bold uppercase tracking-wider">Aktiflik</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wider">Aktiflik</span>
             </div>
             <div className="flex items-baseline gap-1.5 mt-1">
               <motion.span
@@ -190,7 +190,7 @@ function HomePage() {
                 <Counter end={activity.currentStreak} />
               </span>
             </div>
-            <p className="text-[12px] text-white/60 mt-auto pt-3">
+            <p className="text-[0.75rem] text-white/60 mt-auto pt-3">
               Bu ay <Counter end={activity.thisMonthDays} /> gün
             </p>
           </motion.div>

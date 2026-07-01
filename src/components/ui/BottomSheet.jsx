@@ -27,7 +27,7 @@ function BottomSheet({ open, title, children, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Kapat"
-                className="flex items-center justify-center w-11 h-11 -mr-2 text-white/70 hover:text-white cursor-pointer transition-colors duration-200"
+                className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] -mr-2 text-white/70 hover:text-white cursor-pointer transition-colors duration-200"
               >
                 <X className="w-6 h-6" />
               </button>

@@ -31,7 +31,7 @@ function TrainingListPage() {
       type="button"
       aria-label="Filtrele"
       onClick={() => {}}
-      className="flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-200 hover:bg-white/10"
+      className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full cursor-pointer transition-colors duration-200 hover:bg-white/10"
     >
       <SlidersHorizontal className="w-6 h-6" />
     </button>
@@ -69,14 +69,14 @@ function TrainingListPage() {
                     >
                       {/* Üst satır: ad + durum rozeti */}
                       <div className="flex justify-between items-start gap-2">
-                        <h2 className="text-xl font-semibold text-white">{p.name}</h2>
+                        <h2 className="text-xl font-semibold text-white min-w-0 truncate">{p.name}</h2>
                         <Badge tone={active ? 'success' : 'muted'}>
                           {active ? 'AKTİF' : 'PASİF'}
                         </Badge>
                       </div>
 
                       {/* Bilgi satırı */}
-                      <div className="mt-2 flex gap-3 text-white/60 text-xs">
+                      <div className="mt-2 flex flex-wrap gap-3 text-white/60 text-xs">
                         <span className="flex items-center gap-1">
                           <Calendar className="w-4 h-4" />
                           {`${p.totalDays} Gün`}
