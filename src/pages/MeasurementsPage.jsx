@@ -23,29 +23,15 @@ function MeasurementsPage() {
   const navigate = useNavigate()
   const { toast } = useUI()
 
-  const [startDate, setStartDate] = useState('')
-  const [endDate, setEndDate] = useState('')
-
   // FAB portal hedefi: telefon çerçevesi (.relative 390px) — app-scroll'un parent'ı.
   const [fabTarget, setFabTarget] = useState(null)
   useEffect(() => {
     setFabTarget(document.getElementById('app-scroll')?.parentElement ?? null)
   }, [])
 
-  const filterActive = Boolean(startDate || endDate)
-
   const sorted = [...measurements].sort(
     (a, b) => new Date(b.date) - new Date(a.date)
   )
-  const visibleMeasurements = sorted.filter(
-    (m) =>
-      (!startDate || m.date >= startDate) && (!endDate || m.date <= endDate)
-  )
-
-  const clearFilter = () => {
-    setStartDate('')
-    setEndDate('')
-  }
 
   const goToAppointment = () => navigate('/measurements/appointment')
 
@@ -68,45 +54,28 @@ function MeasurementsPage() {
         <Header showBack title="Ölçümlerim" right={excelButton} />
 
         <div className="px-4 py-4">
-          {/* Tarih filtresi — alt alta (native date iOS'ta yan yana iç içe geçiyordu) */}
+          {/* Tarih aralığı — statik gösterim (iOS Safari native date picker'ı
+              boş halde bozuk render ediyor; demo'da filtre dekoratif) */}
           <div className="mb-4 grid grid-cols-2 gap-2">
             <div>
               <label className="block text-xs text-white/60 mb-1">
                 Başlangıç
               </label>
-              <input
-                type="date"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                aria-label="Başlangıç tarihi"
-                style={{ colorScheme: 'dark' }}
-                className="w-full h-11 min-h-[44px] rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
-              />
+              <div className="flex items-center gap-2 w-full h-11 min-h-[44px] rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white/80">
+                <Calendar className="w-4 h-4 shrink-0 text-white/50" />
+                <span>15.11.2024</span>
+              </div>
             </div>
             <div>
               <label className="block text-xs text-white/60 mb-1">Bitiş</label>
-              <input
-                type="date"
-                value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
-                aria-label="Bitiş tarihi"
-                style={{ colorScheme: 'dark' }}
-                className="w-full h-11 min-h-[44px] rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
-              />
+              <div className="flex items-center gap-2 w-full h-11 min-h-[44px] rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white/80">
+                <Calendar className="w-4 h-4 shrink-0 text-white/50" />
+                <span>01.01.2025</span>
+              </div>
             </div>
           </div>
 
-          {filterActive && (
-            <button
-              type="button"
-              onClick={clearFilter}
-              className="mb-4 text-sm font-semibold text-accent cursor-pointer hover:underline"
-            >
-              Filtreyi Temizle
-            </button>
-          )}
-
-          {/* 3 dal */}
+          {/* 2 dal */}
           {measurements.length === 0 ? (
             <EmptyState
               icon={Ruler}
@@ -122,19 +91,6 @@ function MeasurementsPage() {
                 </button>
               }
             />
-          ) : filterActive && visibleMeasurements.length === 0 ? (
-            <div className="flex flex-col items-center justify-center text-center px-6 py-10">
-              <p className="text-sm text-white/60">
-                Bu tarih aralığında ölçüm bulunamadı.
-              </p>
-              <button
-                type="button"
-                onClick={clearFilter}
-                className="mt-5 h-11 min-h-[44px] px-5 rounded-full bg-accent text-white font-semibold cursor-pointer hover:opacity-90 transition-opacity duration-200"
-              >
-                Filtreyi Temizle
-              </button>
-            </div>
           ) : (
             <motion.div
               variants={container}
@@ -142,7 +98,7 @@ function MeasurementsPage() {
               animate="show"
               className="space-y-3"
             >
-              {visibleMeasurements.map((m) => {
+              {sorted.map((m) => {
                 const weight = m.measurements.find(
                   (x) => x.key === 'Vücut Ağırlığı'
                 )
