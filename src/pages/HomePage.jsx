@@ -34,51 +34,45 @@ function HomePage() {
     daysLeft >= 30 ? 'text-success' : daysLeft >= 10 ? 'text-warning' : 'text-danger'
 
   return (
-    <div className="pb-4">
-      {/* Modern gradient hero (üst bar + hoş geldin birleşik) */}
-      <div className="sticky top-0 z-30 relative overflow-hidden rounded-b-[28px] bg-gradient-to-br from-primary via-secondary to-primary px-4 pt-4 pb-5">
-        {/* Accent glow */}
-        <div className="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-accent blur-2xl opacity-25" />
-
-        {/* Satır 1 — marka + aksiyonlar */}
-        <div className="relative flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="bg-accent rounded-xl p-1.5">
-              <Dumbbell className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-white font-bold tracking-wide">GYM APP</span>
+    <div className="min-h-full bg-surface px-4 pb-4">
+      {/* Üst satır — bant değil, düz akışkan içerik (marka + aksiyonlar) */}
+      <div className="flex items-center justify-between pt-5">
+        <div className="flex items-center gap-2">
+          <div className="bg-accent rounded-xl p-1.5">
+            <Dumbbell className="w-5 h-5 text-white" />
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Bildirimler"
-              onClick={() => toast('Yeni bildirim yok')}
-              className="flex items-center justify-center w-11 h-11 rounded-full bg-white/10 cursor-pointer transition-colors duration-200 hover:bg-white/20"
-            >
-              <Bell className="w-6 h-6 text-white" />
-            </button>
-            <button
-              type="button"
-              aria-label="Profil"
-              onClick={() => navigate('/profile')}
-              className="flex items-center justify-center w-11 h-11 rounded-full bg-white/10 ring-2 ring-accent cursor-pointer transition-colors duration-200 hover:bg-white/20"
-            >
-              <User className="w-6 h-6 text-white" />
-            </button>
-          </div>
+          <span className="text-textmain font-bold tracking-wide">GYM APP</span>
         </div>
-
-        {/* Satır 2 — hoş geldin */}
-        <div className="relative mt-4">
-          <h1 className="text-white text-2xl font-bold">
-            {`Merhaba, ${user.firstName}! 💪`}
-          </h1>
-          <p className="mt-1 text-white/70 text-sm">Bugün harika görünüyorsun</p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Bildirimler"
+            onClick={() => toast('Yeni bildirim yok')}
+            className="flex items-center justify-center w-11 h-11 rounded-full bg-white shadow-sm cursor-pointer transition-colors duration-200 hover:bg-white/80"
+          >
+            <Bell className="w-6 h-6 text-textmain" />
+          </button>
+          <button
+            type="button"
+            aria-label="Profil"
+            onClick={() => navigate('/profile')}
+            className="flex items-center justify-center w-11 h-11 rounded-full bg-white shadow-sm ring-2 ring-accent cursor-pointer transition-colors duration-200 hover:bg-white/80"
+          >
+            <User className="w-6 h-6 text-textsub" />
+          </button>
         </div>
       </div>
 
-      {/* QR kartı (custom) */}
-      <div className="px-4 pt-4">
+      {/* Karşılama */}
+      <div className="pt-5">
+        <h1 className="text-textmain text-2xl font-bold">
+          {`Merhaba, ${user.firstName}! 💪`}
+        </h1>
+        <p className="mt-1 text-textsub text-sm">Bugün harika görünüyorsun</p>
+      </div>
+
+      {/* QR kartı — sayfanın tek renkli odak elemanı */}
+      <div className="mt-5">
         <div
           role="button"
           onClick={openQR}
@@ -94,7 +88,7 @@ function HomePage() {
       </div>
 
       {/* 2'li grid — satır 1 */}
-      <div className="px-4 mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-5 grid grid-cols-2 gap-3">
         {/* Antrenman */}
         <Card onClick={() => navigate('/training')} className="h-full flex flex-col">
           <div className="flex items-center gap-1.5 text-textsub">
@@ -136,7 +130,7 @@ function HomePage() {
       </div>
 
       {/* 2'li grid — satır 2 */}
-      <div className="px-4 mt-2 grid grid-cols-2 gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-3">
         {/* Üyelik */}
         <Card onClick={() => navigate('/memberships')} className="h-full flex flex-col">
           <div className="flex items-center gap-1.5 text-textsub">
