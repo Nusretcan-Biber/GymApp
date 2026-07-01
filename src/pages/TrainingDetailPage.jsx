@@ -14,7 +14,7 @@ const EFFORT_COLORS = {
   Hafif: { bg: '#EBF5FB', text: '#2E86C1' },
   Orta: { bg: '#FEF9E7', text: '#D4AC0D' },
   Ağır: { bg: '#FDEBD0', text: '#CA6F1E' },
-  'Çok Ağır': { bg: '#FADBD8', text: '#E94560' },
+  'Çok Ağır': { bg: '#FADBD8', text: '#EF4444' },
 }
 
 // Set × Tekrar formatı (birime göre)

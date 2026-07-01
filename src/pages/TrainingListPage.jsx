@@ -17,7 +17,7 @@ function progressText(p) {
 // Yoğunluk rengi (Flame ikonu)
 function intensityColor(intensity) {
   if (intensity === 'Düşük') return '#3498DB'
-  if (intensity === 'Yüksek') return '#E94560'
+  if (intensity === 'Yüksek') return '#EF4444'
   return '#F39C12' // Orta
 }
 

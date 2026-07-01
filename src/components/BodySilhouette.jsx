@@ -65,7 +65,7 @@ function BodySilhouette({
         data={data}
         type={side}
         onClick={handleClick}
-        highlightedColors={['#E94560', '#C0392B']}
+        highlightedColors={['#FF5A1F', '#D64500']}
         bodyColor="#D0D0D0"
         style={{ width: '58%', maxWidth: '260px', cursor: 'pointer' }}
       />
