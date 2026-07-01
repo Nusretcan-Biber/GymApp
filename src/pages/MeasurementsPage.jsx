@@ -4,7 +4,6 @@ import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import {
   FileSpreadsheet,
-  Search,
   Calendar,
   Scale,
   User,
@@ -69,9 +68,9 @@ function MeasurementsPage() {
         <Header showBack title="Ölçümlerim" right={excelButton} />
 
         <div className="px-4 py-4">
-          {/* Tarih filtresi — koyu cam */}
-          <div className="flex items-end gap-2 mb-4">
-            <div className="flex-1 min-w-0">
+          {/* Tarih filtresi — alt alta (native date iOS'ta yan yana iç içe geçiyordu) */}
+          <div className="mb-4 grid grid-cols-2 gap-2">
+            <div>
               <label className="block text-xs text-white/60 mb-1">
                 Başlangıç
               </label>
@@ -84,7 +83,7 @@ function MeasurementsPage() {
                 className="w-full h-11 min-h-[44px] rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </div>
-            <div className="flex-1 min-w-0">
+            <div>
               <label className="block text-xs text-white/60 mb-1">Bitiş</label>
               <input
                 type="date"
@@ -94,9 +93,6 @@ function MeasurementsPage() {
                 style={{ colorScheme: 'dark' }}
                 className="w-full h-11 min-h-[44px] rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
               />
-            </div>
-            <div className="flex items-center justify-center w-11 h-11 rounded-lg bg-white/10 text-white/60">
-              <Search className="w-5 h-5" />
             </div>
           </div>
 

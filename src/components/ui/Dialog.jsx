@@ -1,5 +1,9 @@
+import { createPortal } from 'react-dom'
+import { useEffect, useState } from 'react'
 import Button from './Button'
 
+// AURORA — onay dialogu. BottomSheet gibi telefon çerçevesine PORTAL edilir ki
+// kaydırılan sayfaya değil görünür ekranın ortasına oturur.
 function Dialog({
   open,
   title,
@@ -10,9 +14,14 @@ function Dialog({
   onConfirm,
   danger = false,
 }) {
-  if (!open) return null
+  const [target, setTarget] = useState(null)
+  useEffect(() => {
+    setTarget(document.getElementById('app-scroll')?.parentElement ?? null)
+  }, [])
 
-  return (
+  if (!open || !target) return null
+
+  return createPortal(
     <div
       className="absolute inset-0 z-[60] flex items-center justify-center bg-black/50 px-6"
       onClick={onCancel}
@@ -39,7 +48,8 @@ function Dialog({
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    target
   )
 }
 

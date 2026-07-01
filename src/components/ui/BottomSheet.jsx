@@ -1,8 +1,20 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import { useEffect, useState } from 'react'
 
+// AURORA — alttan açılan sayfa. Telefon çerçevesine (app-scroll'un parent'ı)
+// PORTAL edilir ki `absolute inset-0` kaydırılan sayfaya değil GÖRÜNÜR ekrana
+// oturur; böylece sheet her zaman ekranın altından tam açılır (FAB kalıbı).
 function BottomSheet({ open, title, children, onClose }) {
-  return (
+  const [target, setTarget] = useState(null)
+  useEffect(() => {
+    setTarget(document.getElementById('app-scroll')?.parentElement ?? null)
+  }, [])
+
+  if (!target) return null
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -14,7 +26,8 @@ function BottomSheet({ open, title, children, onClose }) {
           onClick={onClose}
         >
           <motion.div
-            className="glass-strong absolute bottom-0 left-0 right-0 rounded-t-2xl p-4 max-h-[85%] overflow-y-auto"
+            className="glass-strong absolute bottom-0 left-0 right-0 rounded-t-2xl px-4 pt-4 max-h-[85%] overflow-y-auto"
+            style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
@@ -36,7 +49,8 @@ function BottomSheet({ open, title, children, onClose }) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    target
   )
 }
 
