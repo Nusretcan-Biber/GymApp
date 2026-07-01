@@ -42,7 +42,7 @@ export function UIProvider({ children }) {
       <Toast message={toastMessage} />
 
       {qrOpen && (
-        <div className="absolute inset-0 z-[60] bg-white overflow-y-auto">
+        <div className="absolute inset-0 z-[60] bg-base overflow-y-auto">
           <QRPage />
         </div>
       )}
