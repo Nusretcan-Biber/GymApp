@@ -7,15 +7,7 @@ import { programs } from '../data/mockData'
 import Header from '../components/Header'
 import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
-import ProgressBar from '../components/ui/ProgressBar'
 import EmptyState from '../components/ui/EmptyState'
-
-// İlerleme yazısı: tamamlandı / başlanmadı / gün X/Y
-function progressText(p) {
-  if (p.completedDays === p.totalDays) return 'Tamamlandı'
-  if (p.completedDays === 0) return 'Başlanmadı'
-  return `Gün ${p.completedDays}/${p.totalDays}`
-}
 
 // Yoğunluk rengi (Flame ikonu) — AURORA parlak tonlar
 function intensityColor(intensity) {
@@ -99,13 +91,6 @@ function TrainingListPage() {
                         </span>
                       </div>
 
-                      {/* İlerleme */}
-                      <div className="mt-3 flex items-center gap-3">
-                        <ProgressBar percent={p.progressPercent} className="flex-1" />
-                        <span className="text-xs text-white/60 whitespace-nowrap">
-                          {progressText(p)}
-                        </span>
-                      </div>
                     </Card>
                   </motion.div>
                 )
