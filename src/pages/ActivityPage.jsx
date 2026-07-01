@@ -1,8 +1,11 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { Flame, Calendar, Clock } from 'lucide-react'
 import Header from '../components/Header'
 import Heatmap from '../components/Heatmap'
 import Card from '../components/ui/Card'
+import AuroraBackground from '../components/AuroraBackground'
+import { container, item, tap, Counter } from '../lib/motion'
 import { activity } from '../data/mockData'
 import { formatDateTR, durationLabel } from '../lib/format'
 
@@ -77,103 +80,127 @@ function ActivityPage() {
   }
 
   const recentSessions = [...activity.sessions].reverse()
-  const motivationBg = activeCount >= 10 ? 'bg-[#E8F8EE]' : 'bg-[#FEF9E7]'
+  const motivationBg = activeCount >= 10 ? 'bg-emerald-400/10' : 'bg-white/5'
 
   return (
-    <div className="pb-4">
-      <Header showBack title="Aktifliğim" variant="light" />
+    <div className="relative min-h-full bg-base overflow-hidden">
+      <AuroraBackground />
 
-      <div className="px-4 pt-4 space-y-4">
-        {/* 3'lü özet kart (SABİT) */}
-        <div className="grid grid-cols-3 gap-2">
-          <Card className="!p-3 text-center">
-            <p className="text-2xl font-bold text-accent">{activity.thisMonthDays}</p>
-            <p className="text-xs text-textsub mt-1">Bu Ay</p>
-          </Card>
-          <Card className="!p-3 text-center">
-            <p className="text-2xl font-bold text-accent">{activity.totalDays}</p>
-            <p className="text-xs text-textsub mt-1">Toplam Gün</p>
-          </Card>
-          <Card className="!p-3 text-center">
-            <div className="flex items-center justify-center gap-1">
-              <Flame className="w-5 h-5 text-accent" />
-              <span className="text-2xl font-bold text-accent">
-                {activity.currentStreak}
-              </span>
-            </div>
-            <p className="text-xs text-textsub mt-1">Günlük Seri</p>
-          </Card>
-        </div>
+      <Header showBack title="Aktifliğim" />
 
-        {/* Ay seçici (yatay scroll pill) */}
-        <div className="flex gap-2 overflow-x-auto">
-          {months.map((m) => {
-            const monthIdx = Number(m.split('-')[1]) - 1
-            const active = m === selectedMonth
-            return (
-              <button
-                key={m}
-                type="button"
-                onClick={() => handleSelectMonth(m)}
-                className={`flex-shrink-0 min-h-[44px] px-4 rounded-full text-sm font-medium cursor-pointer transition-colors duration-200 ${
-                  active
-                    ? 'bg-accent text-white'
-                    : 'bg-surface text-textsub hover:bg-surface/70'
-                }`}
-              >
-                {TR_MONTHS_SHORT[monthIdx]}
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Heatmap */}
-        <Card>
-          <Heatmap
-            monthKey={selectedMonth}
-            activeDays={activeDays}
-            sessions={activity.sessions}
-            today={TODAY}
-            activeCell={activeCell}
-            onCellClick={handleCellClick}
-          />
-        </Card>
-
-        {/* Motivasyon metni */}
-        <div className={`rounded-xl p-4 ${motivationBg}`}>
-          <p className="text-sm font-medium text-textmain">
-            {motivationText(selectedMonth, activeCount)}
-          </p>
-        </div>
-
-        {/* Son Antrenmanlar (SABİT) */}
-        <div>
-          <h2 className="text-base font-semibold text-textmain mb-2">
-            Son Antrenmanlar
-          </h2>
-          <div className="space-y-2">
-            {recentSessions.map((s) => (
-              <Card key={s.date} className="!p-3">
-                <div className="flex items-center gap-2 mb-1">
-                  <Calendar className="w-4 h-4 text-accent" />
-                  <span className="text-sm font-semibold text-textmain">
-                    {formatDateTR(s.date, true)}
-                  </span>
-                </div>
-                <p className="text-xs text-textsub mb-1">
-                  Giriş: {s.checkIn}&nbsp;&nbsp;&nbsp;Çıkış: {s.checkOut}
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="relative z-10 pb-4"
+      >
+        <div className="px-4 pt-4 space-y-4">
+          {/* 3'lü özet kart (SABİT) */}
+          <div className="grid grid-cols-3 gap-2">
+            <motion.div variants={item}>
+              <Card className="!p-3 text-center">
+                <p className="text-2xl font-bold text-accent">
+                  <Counter end={activity.thisMonthDays} />
                 </p>
-                <div className="flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-success" />
-                  <span className="text-xs font-medium text-success">
-                    {durationLabel(s.durationMin)}
+                <p className="text-xs text-white/60 mt-1">Bu Ay</p>
+              </Card>
+            </motion.div>
+            <motion.div variants={item}>
+              <Card className="!p-3 text-center">
+                <p className="text-2xl font-bold text-accent">
+                  <Counter end={activity.totalDays} />
+                </p>
+                <p className="text-xs text-white/60 mt-1">Toplam Gün</p>
+              </Card>
+            </motion.div>
+            <motion.div variants={item}>
+              <Card className="!p-3 text-center">
+                <div className="flex items-center justify-center gap-1">
+                  <Flame className="w-5 h-5 text-accent" />
+                  <span className="text-2xl font-bold text-accent">
+                    <Counter end={activity.currentStreak} />
                   </span>
                 </div>
+                <p className="text-xs text-white/60 mt-1">Günlük Seri</p>
               </Card>
-            ))}
+            </motion.div>
+          </div>
+
+          {/* Ay seçici (yatay scroll pill) */}
+          <motion.div variants={item} className="flex gap-2 overflow-x-auto">
+            {months.map((m) => {
+              const monthIdx = Number(m.split('-')[1]) - 1
+              const active = m === selectedMonth
+              return (
+                <motion.button
+                  key={m}
+                  type="button"
+                  onClick={() => handleSelectMonth(m)}
+                  whileTap={tap}
+                  className={`flex-shrink-0 min-h-[44px] px-4 rounded-full text-sm font-medium cursor-pointer transition-colors duration-200 ${
+                    active
+                      ? 'bg-accent text-white'
+                      : 'bg-white/10 text-white/60 hover:bg-white/15'
+                  }`}
+                >
+                  {TR_MONTHS_SHORT[monthIdx]}
+                </motion.button>
+              )
+            })}
+          </motion.div>
+
+          {/* Heatmap */}
+          <motion.div variants={item}>
+            <Card>
+              <Heatmap
+                monthKey={selectedMonth}
+                activeDays={activeDays}
+                sessions={activity.sessions}
+                today={TODAY}
+                activeCell={activeCell}
+                onCellClick={handleCellClick}
+              />
+            </Card>
+          </motion.div>
+
+          {/* Motivasyon metni */}
+          <motion.div variants={item} className={`rounded-xl p-4 ${motivationBg}`}>
+            <p className="text-sm font-medium text-white">
+              {motivationText(selectedMonth, activeCount)}
+            </p>
+          </motion.div>
+
+          {/* Son Antrenmanlar (SABİT) */}
+          <div>
+            <motion.h2 variants={item} className="text-base font-semibold text-white mb-2">
+              Son Antrenmanlar
+            </motion.h2>
+            <div className="space-y-2">
+              {recentSessions.map((s) => (
+                <motion.div key={s.date} variants={item}>
+                  <Card className="!p-3">
+                    <div className="flex items-center gap-2 mb-1">
+                      <Calendar className="w-4 h-4 text-accent" />
+                      <span className="text-sm font-semibold text-white">
+                        {formatDateTR(s.date, true)}
+                      </span>
+                    </div>
+                    <p className="text-xs text-white/60 mb-1">
+                      Giriş: {s.checkIn}&nbsp;&nbsp;&nbsp;Çıkış: {s.checkOut}
+                    </p>
+                    <div className="flex items-center gap-1.5">
+                      <Clock className="w-4 h-4 text-emerald-400" />
+                      <span className="text-xs font-medium text-emerald-400">
+                        {durationLabel(s.durationMin)}
+                      </span>
+                    </div>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   )
 }

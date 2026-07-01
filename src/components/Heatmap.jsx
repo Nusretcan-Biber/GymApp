@@ -31,10 +31,10 @@ function Heatmap({ monthKey, activeDays, sessions, today, activeCell, onCellClic
     <div>
       {/* Ay başlığı + aktif gün sayısı */}
       <div className="flex items-center justify-between mb-3">
-        <span className="text-base font-semibold text-textmain">
+        <span className="text-base font-semibold text-white">
           {TR_MONTHS[monthIdx]} {year}
         </span>
-        <span className="text-xs font-medium text-textsub">
+        <span className="text-xs font-medium text-white/50">
           {activeDays.size} aktif gün
         </span>
       </div>
@@ -42,7 +42,7 @@ function Heatmap({ monthKey, activeDays, sessions, today, activeCell, onCellClic
       {/* Hafta günleri */}
       <div className="grid grid-cols-7 gap-1 mb-1">
         {WEEKDAYS.map((w) => (
-          <div key={w} className="py-1 text-center text-xs font-medium text-textsub">
+          <div key={w} className="py-1 text-center text-xs font-medium text-white/50">
             {w}
           </div>
         ))}
@@ -63,13 +63,14 @@ function Heatmap({ monthKey, activeDays, sessions, today, activeCell, onCellClic
           const isFuture = cellTime > todayTime
           const isOpen = activeCell === d
 
+          // Üç kademe kontrast (koyu üstünde): gidildi en parlak → gelecek en soluk.
           let bg
           if (isActive) {
-            bg = 'bg-success'
+            bg = 'bg-emerald-500 text-white'
           } else if (isFuture) {
-            bg = 'bg-[#F5F5F5]'
+            bg = 'bg-white/5 text-white/40'
           } else {
-            bg = 'bg-[#E0E0E0]'
+            bg = 'bg-white/10 text-white/70'
           }
           const border = isToday ? 'border border-accent' : ''
 
@@ -85,32 +86,34 @@ function Heatmap({ monthKey, activeDays, sessions, today, activeCell, onCellClic
                 type="button"
                 onClick={() => onCellClick(d)}
                 aria-label={formatDateTR(dateStr)}
-                className={`w-8 h-8 aspect-square rounded cursor-pointer transition-transform duration-200 hover:scale-110 ${bg} ${border}`}
-              />
+                className={`w-8 h-8 aspect-square rounded cursor-pointer transition-transform duration-200 hover:scale-110 flex items-center justify-center text-xs font-medium ${bg} ${border}`}
+              >
+                {d}
+              </button>
 
               {isOpen && (
                 <div
-                  className={`absolute z-30 left-1/2 -translate-x-1/2 w-44 rounded-lg bg-primary text-white text-xs shadow-lg p-3 ${
+                  className={`absolute z-30 left-1/2 -translate-x-1/2 w-44 rounded-lg bg-white/10 backdrop-blur-md border border-white/15 text-white text-xs shadow-lg p-3 ${
                     below ? 'top-full mt-2' : 'bottom-full mb-2'
                   }`}
                 >
                   {session ? (
                     <>
-                      <p className="font-semibold mb-1">{formatDateTR(dateStr)}</p>
+                      <p className="font-semibold mb-1 text-white">{formatDateTR(dateStr)}</p>
                       <p className="text-white/80">Giriş: {session.checkIn}</p>
                       <p className="text-white/80">Çıkış: {session.checkOut}</p>
-                      <p className="text-success font-medium mt-1">
+                      <p className="text-emerald-400 font-medium mt-1">
                         {durationLabel(session.durationMin)}
                       </p>
                     </>
                   ) : isActive ? (
                     <>
-                      <p className="font-semibold mb-1">{formatDateTR(dateStr)}</p>
+                      <p className="font-semibold mb-1 text-white">{formatDateTR(dateStr)}</p>
                       <p className="text-white/80">Antrenman yapıldı</p>
                     </>
                   ) : (
                     <>
-                      <p className="font-semibold mb-1">{formatDateTR(dateStr)}</p>
+                      <p className="font-semibold mb-1 text-white">{formatDateTR(dateStr)}</p>
                       <p className="text-white/80">Bu gün antrenman yapılmadı</p>
                     </>
                   )}
