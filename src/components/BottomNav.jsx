@@ -1,4 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { Home, Dumbbell, Ruler, CalendarDays, User } from 'lucide-react'
 import { useUI } from '../context/UIContext'
 
@@ -10,6 +11,9 @@ const TABS = [
   { label: 'Profil', path: '/profile', icon: User },
 ]
 
+// AURORA — yüzen buzlu-cam pill navigasyon. Tam-genişlik düz şerit yerine
+// kenar boşluklu, yuvarlak, yumuşak gölgeli bir bar. Aktif sekme kayan
+// violet parıltılı pill (framer-motion layoutId) ile vurgulanır.
 function BottomNav() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -18,34 +22,52 @@ function BottomNav() {
   if (qrOpen) return null
 
   return (
-    <nav className="absolute bottom-0 left-0 right-0 h-16 bg-base/80 backdrop-blur-xl border-t border-white/10 flex items-stretch z-40">
-      {TABS.map(({ label, path, icon: Icon }) => {
-        const active = pathname === path || pathname.startsWith(path + '/')
-        const handleClick = () => {
-          if (active) {
-            scrollToTop()
-          } else {
-            navigate(path)
+    <div className="absolute bottom-0 left-0 right-0 z-40 px-4 pb-4 pt-2 pointer-events-none">
+      <nav className="pointer-events-auto flex items-stretch h-[62px] rounded-[24px] bg-white/[0.08] backdrop-blur-2xl border border-white/15 shadow-[0_10px_36px_-6px_rgba(0,0,0,0.7)]">
+        {TABS.map(({ label, path, icon: Icon }) => {
+          const active = pathname === path || pathname.startsWith(path + '/')
+          const handleClick = () => {
+            if (active) {
+              scrollToTop()
+            } else {
+              navigate(path)
+            }
           }
-        }
-        return (
-          <button
-            key={path}
-            type="button"
-            onClick={handleClick}
-            className={`relative flex-1 flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors duration-200 ${
-              active ? 'text-accent' : 'text-white/50 hover:text-white'
-            }`}
-          >
-            <Icon className="w-6 h-6" />
-            <span className="text-[10px] font-medium">{label}</span>
-            {active && (
-              <span className="absolute bottom-1.5 w-1.5 h-1.5 rounded-full bg-accent" />
-            )}
-          </button>
-        )
-      })}
-    </nav>
+          return (
+            <button
+              key={path}
+              type="button"
+              onClick={handleClick}
+              aria-label={label}
+              aria-current={active ? 'page' : undefined}
+              className="relative flex-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+            >
+              {active && (
+                <motion.span
+                  layoutId="nav-active-pill"
+                  className="absolute inset-x-1.5 inset-y-1.5 rounded-[18px] bg-accent/20 border border-accent/40 shadow-[0_0_20px_-2px_rgba(124,92,255,0.55)]"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                />
+              )}
+              <Icon
+                className={`relative w-[22px] h-[22px] transition-colors duration-200 ${
+                  active
+                    ? 'text-accent drop-shadow-[0_0_6px_rgba(124,92,255,0.7)]'
+                    : 'text-white/45'
+                }`}
+              />
+              <span
+                className={`relative text-[10px] font-semibold tracking-tight transition-colors duration-200 ${
+                  active ? 'text-white' : 'text-white/45'
+                }`}
+              >
+                {label}
+              </span>
+            </button>
+          )
+        })}
+      </nav>
+    </div>
   )
 }
 

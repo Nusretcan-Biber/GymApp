@@ -24,7 +24,7 @@ function HomePage() {
     daysLeft >= 30 ? 'text-emerald-400' : daysLeft >= 10 ? 'text-amber-400' : 'text-red-400'
 
   return (
-    <div className="relative min-h-full bg-base overflow-hidden px-4 pb-6">
+    <div className="relative min-h-full bg-base overflow-hidden px-4 pb-28">
       <AuroraBackground />
 
       <motion.div variants={container} initial="hidden" animate="show" className="relative z-10">

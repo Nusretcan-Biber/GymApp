@@ -1,21 +1,26 @@
 import { useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { ChevronLeft } from 'lucide-react'
 
-function Header({ title, showBack = false, right = null, variant = 'dark' }) {
+// AURORA — geçişsiz/şeffaf başlık. Ana sayfadaki üst satırla aynı mantık:
+// düz şerit veya alt çizgi yok; başlık doğrudan aurora zemin üzerinde akar.
+// Geri butonu ana sayfadaki ikon butonlarıyla aynı cam-yuvarlak dilde.
+function Header({ title, showBack = false, right = null }) {
   const navigate = useNavigate()
 
   return (
-    <header className="flex items-center h-14 px-2 bg-white/5 backdrop-blur border-b border-white/10 text-white">
+    <header className="flex items-center h-14 px-2 pt-2 text-white">
       <div className="w-11 flex justify-start">
         {showBack && (
-          <button
+          <motion.button
             type="button"
             onClick={() => navigate(-1)}
             aria-label="Geri"
-            className="flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-200 hover:bg-white/10"
+            whileTap={{ scale: 0.9 }}
+            className="glass flex items-center justify-center w-11 h-11 rounded-full cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6" />
-          </button>
+          </motion.button>
         )}
       </div>
 

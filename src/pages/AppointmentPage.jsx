@@ -64,7 +64,7 @@ function AppointmentPage() {
   }
 
   return (
-    <div className="relative min-h-full bg-base overflow-hidden">
+    <div className="relative min-h-full bg-base overflow-hidden pb-28">
       <AuroraBackground className="opacity-50" />
       <Header showBack title="Ölçüm Randevusu Al" />
 

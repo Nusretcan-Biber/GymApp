@@ -58,7 +58,7 @@ function MeasurementDetailPage() {
 
   if (!m) {
     return (
-      <div className="relative min-h-full bg-base">
+      <div className="relative min-h-full bg-base pb-28">
         <AuroraBackground className="opacity-40" />
         <div className="relative z-10">
           <Header showBack title="Ölçüm Detay" />
@@ -105,7 +105,7 @@ function MeasurementDetailPage() {
   )
 
   return (
-    <div className="relative min-h-full bg-base">
+    <div className="relative min-h-full bg-base pb-28">
       <AuroraBackground className="opacity-40" />
       <div className="relative z-10">
         <Header showBack title={title} right={shareButton} />

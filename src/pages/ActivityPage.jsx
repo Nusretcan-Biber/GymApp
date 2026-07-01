@@ -83,7 +83,7 @@ function ActivityPage() {
   const motivationBg = activeCount >= 10 ? 'bg-emerald-400/10' : 'bg-white/5'
 
   return (
-    <div className="relative min-h-full bg-base overflow-hidden">
+    <div className="relative min-h-full bg-base overflow-hidden pb-28">
       <AuroraBackground />
 
       <Header showBack title="Aktifliğim" />

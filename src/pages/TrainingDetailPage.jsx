@@ -37,7 +37,7 @@ function TrainingDetailPage() {
   // Erken boş durum: program yok veya günleri yok
   if (!program || !program.days || program.days.length === 0) {
     return (
-      <div className="relative min-h-full bg-base overflow-hidden">
+      <div className="relative min-h-full bg-base overflow-hidden pb-28">
         <AuroraBackground className="opacity-50" />
         <div className="relative z-10">
           <Header showBack title={program?.name || 'Program'} />
@@ -58,7 +58,7 @@ function TrainingDetailPage() {
   const isActive = program.status === 'AKTİF'
 
   return (
-    <div className="relative min-h-full bg-base overflow-hidden">
+    <div className="relative min-h-full bg-base overflow-hidden pb-28">
       <AuroraBackground className="opacity-50" />
 
       <div className="relative z-10">

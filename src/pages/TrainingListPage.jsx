@@ -46,7 +46,7 @@ function TrainingListPage() {
   )
 
   return (
-    <div className="relative min-h-full bg-base overflow-hidden">
+    <div className="relative min-h-full bg-base overflow-hidden pb-28">
       <AuroraBackground />
 
       <div className="relative z-10">

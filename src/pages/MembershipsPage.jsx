@@ -27,7 +27,7 @@ function MembershipsPage() {
   }
 
   return (
-    <div className="relative min-h-full bg-base overflow-hidden pb-4">
+    <div className="relative min-h-full bg-base overflow-hidden pb-28">
       <AuroraBackground className="opacity-40" />
 
       <div className="relative z-10">

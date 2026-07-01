@@ -59,7 +59,7 @@ function App() {
         style={{ width: '390px', height: '844px', maxHeight: '100vh' }}
       >
         <UIProvider>
-          <div id="app-scroll" className="absolute inset-0 bottom-16 overflow-y-auto bg-base">
+          <div id="app-scroll" className="absolute inset-0 overflow-y-auto bg-base">
             <AnimatedRoutes />
           </div>
           <BottomNav />

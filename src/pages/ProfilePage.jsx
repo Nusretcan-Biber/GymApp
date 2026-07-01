@@ -94,7 +94,7 @@ function ProfilePage() {
   ]
 
   return (
-    <div className="relative min-h-full bg-base overflow-hidden">
+    <div className="relative min-h-full bg-base overflow-hidden pb-28">
       <AuroraBackground />
 
       <motion.div
