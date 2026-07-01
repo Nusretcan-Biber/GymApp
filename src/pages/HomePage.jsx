@@ -35,39 +35,50 @@ function HomePage() {
 
   return (
     <div className="pb-4">
-      {/* Dark üst bar (inline) */}
-      <div className="sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-primary text-white">
-        <span className="text-lg font-bold tracking-wide">GYM APP</span>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            aria-label="Bildirimler"
-            onClick={() => toast('Yeni bildirim yok')}
-            className="flex items-center justify-center w-11 h-11 rounded-full cursor-pointer transition-colors duration-200 hover:bg-white/10"
-          >
-            <Bell className="w-6 h-6" />
-          </button>
-          <button
-            type="button"
-            aria-label="Profil"
-            onClick={() => navigate('/profile')}
-            className="flex items-center justify-center w-11 h-11 rounded-full bg-white/10 cursor-pointer transition-colors duration-200 hover:bg-white/20"
-          >
-            <User className="w-6 h-6" />
-          </button>
+      {/* Modern gradient hero (üst bar + hoş geldin birleşik) */}
+      <div className="sticky top-0 z-30 relative overflow-hidden rounded-b-[28px] bg-gradient-to-br from-primary via-secondary to-primary px-4 pt-4 pb-5">
+        {/* Accent glow */}
+        <div className="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-accent blur-2xl opacity-25" />
+
+        {/* Satır 1 — marka + aksiyonlar */}
+        <div className="relative flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="bg-accent rounded-xl p-1.5">
+              <Dumbbell className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-white font-bold tracking-wide">GYM APP</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Bildirimler"
+              onClick={() => toast('Yeni bildirim yok')}
+              className="flex items-center justify-center w-11 h-11 rounded-full bg-white/10 cursor-pointer transition-colors duration-200 hover:bg-white/20"
+            >
+              <Bell className="w-6 h-6 text-white" />
+            </button>
+            <button
+              type="button"
+              aria-label="Profil"
+              onClick={() => navigate('/profile')}
+              className="flex items-center justify-center w-11 h-11 rounded-full bg-white/10 ring-2 ring-accent cursor-pointer transition-colors duration-200 hover:bg-white/20"
+            >
+              <User className="w-6 h-6 text-white" />
+            </button>
+          </div>
+        </div>
+
+        {/* Satır 2 — hoş geldin */}
+        <div className="relative mt-4">
+          <h1 className="text-white text-2xl font-bold">
+            {`Merhaba, ${user.firstName}! 💪`}
+          </h1>
+          <p className="mt-1 text-white/70 text-sm">Bugün harika görünüyorsun</p>
         </div>
       </div>
 
-      {/* Hoş geldin */}
-      <div className="px-4 pt-6">
-        <h1 className="text-[28px] leading-tight font-bold text-primary">
-          {`Merhaba, ${user.firstName}! 💪`}
-        </h1>
-        <p className="mt-1 text-textsub">Bugün harika görünüyorsun</p>
-      </div>
-
       {/* QR kartı (custom) */}
-      <div className="px-4 mt-5">
+      <div className="px-4 pt-4">
         <div
           role="button"
           onClick={openQR}

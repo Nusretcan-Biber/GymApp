@@ -6,8 +6,8 @@ import Model from 'react-body-highlighter'
 const MUSCLE_MAP = {
   kol: 'biceps',
   gogus: 'chest',
-  karin: 'abs',
-  bel: 'obliques',
+  bel: 'abs',
+  karin: 'obliques',
   kalca: 'gluteal',
   bacak: 'quadriceps',
   baldir: 'calves',
