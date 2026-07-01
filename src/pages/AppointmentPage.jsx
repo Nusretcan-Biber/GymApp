@@ -5,11 +5,14 @@ import {
   Clock,
   XCircle,
 } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { useUI } from '../context/UIContext'
 import { appointments, busySlots } from '../data/mockData'
 import { formatDateTR } from '../lib/format'
+import { container, item, tap } from '../lib/motion'
 import Header from '../components/Header'
 import Calendar from '../components/Calendar'
+import AuroraBackground from '../components/AuroraBackground'
 import Card from '../components/ui/Card'
 import Badge from '../components/ui/Badge'
 import Button from '../components/ui/Button'
@@ -61,20 +64,26 @@ function AppointmentPage() {
   }
 
   return (
-    <div className="min-h-full">
-      <Header showBack title="Ölçüm Randevusu Al" variant="light" />
+    <div className="relative min-h-full bg-base overflow-hidden">
+      <AuroraBackground className="opacity-50" />
+      <Header showBack title="Ölçüm Randevusu Al" />
 
-      <div className="px-4 py-4 pb-28 space-y-6">
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="relative z-10 px-4 py-4 pb-28 space-y-6"
+      >
         {/* Takvim */}
-        <section>
+        <motion.section variants={item}>
           <Card>
             <Calendar selectedDate={selectedDate} onSelect={setSelectedDate} />
           </Card>
-        </section>
+        </motion.section>
 
         {/* Saat slotları */}
-        <section className={selectedDate ? '' : 'opacity-50'}>
-          <h2 className="mb-3 text-base font-semibold text-textmain">
+        <motion.section variants={item} className={selectedDate ? '' : 'opacity-50'}>
+          <h2 className="mb-3 text-base font-semibold text-white">
             {selectedDate
               ? `Saat Seçin (${formatDateTR(selectedDate, false, false)})`
               : 'Saat Seçin'}
@@ -87,34 +96,35 @@ function AppointmentPage() {
               let cls
               if (isBusy) {
                 cls =
-                  'bg-surface text-disabled line-through cursor-not-allowed'
+                  'bg-white/5 text-white/30 line-through cursor-not-allowed'
               } else if (isSelected) {
                 cls = 'bg-accent text-white cursor-pointer'
               } else {
                 cls =
-                  'bg-white text-textmain border border-disabled cursor-pointer hover:bg-surface'
+                  'bg-white/10 text-white border border-white/15 cursor-pointer hover:bg-white/15'
               }
 
               return (
-                <button
+                <motion.button
                   key={slot}
                   type="button"
                   disabled={isBusy || !selectedDate}
                   onClick={
                     isBusy ? undefined : () => setSelectedSlot(slot)
                   }
+                  whileTap={tap}
                   className={`min-h-[44px] flex items-center justify-center rounded-lg text-sm font-medium transition-colors duration-200 ${cls}`}
                 >
                   {slot}
-                </button>
+                </motion.button>
               )
             })}
           </div>
-        </section>
+        </motion.section>
 
         {/* Randevularım */}
-        <section>
-          <h2 className="mb-3 text-base font-semibold text-textmain">
+        <motion.section variants={item}>
+          <h2 className="mb-3 text-base font-semibold text-white">
             Randevularım
           </h2>
           <div className="space-y-3">
@@ -124,8 +134,8 @@ function AppointmentPage() {
               return (
                 <Card key={apt.id}>
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-textmain">
-                      <CalendarIcon className="w-5 h-5 text-textsub" />
+                    <div className="flex items-center gap-2 text-white">
+                      <CalendarIcon className="w-5 h-5 text-white/60" />
                       <span className="text-sm font-medium">
                         {formatDateTR(apt.date)} — {apt.time}
                       </span>
@@ -139,13 +149,13 @@ function AppointmentPage() {
               )
             })}
           </div>
-        </section>
+        </motion.section>
 
         {/* CTA */}
         <Button full disabled={!canSubmit} onClick={() => setConfirmOpen(true)}>
           Randevu Oluştur
         </Button>
-      </div>
+      </motion.div>
 
       {/* Onay dialogu (Dialog body string-only) */}
       <Dialog

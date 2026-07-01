@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { tap } from '../lib/motion'
 
 const TR_MONTHS = [
   'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
@@ -55,18 +57,18 @@ function Calendar({ selectedDate, onSelect }) {
           type="button"
           onClick={prevMonth}
           aria-label="Önceki ay"
-          className="flex items-center justify-center w-11 h-11 rounded-full text-textmain cursor-pointer transition-colors duration-200 hover:bg-surface"
+          className="flex items-center justify-center w-11 h-11 rounded-full text-white/70 cursor-pointer transition-colors duration-200 hover:bg-white/10"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
-        <span className="text-base font-semibold text-textmain">
+        <span className="text-base font-semibold text-white">
           {TR_MONTHS[view.month]} {view.year}
         </span>
         <button
           type="button"
           onClick={nextMonth}
           aria-label="Sonraki ay"
-          className="flex items-center justify-center w-11 h-11 rounded-full text-textmain cursor-pointer transition-colors duration-200 hover:bg-surface"
+          className="flex items-center justify-center w-11 h-11 rounded-full text-white/70 cursor-pointer transition-colors duration-200 hover:bg-white/10"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
@@ -75,7 +77,7 @@ function Calendar({ selectedDate, onSelect }) {
       {/* Hafta günleri */}
       <div className="grid grid-cols-7 gap-1 mb-1">
         {WEEKDAYS.map((w) => (
-          <div key={w} className="py-1 text-center text-xs font-medium text-textsub">
+          <div key={w} className="py-1 text-center text-xs font-medium text-white/50">
             {w}
           </div>
         ))}
@@ -97,28 +99,29 @@ function Calendar({ selectedDate, onSelect }) {
 
           let cls
           if (isPast) {
-            cls = 'bg-surface text-disabled cursor-not-allowed'
+            cls = 'text-white/30 cursor-not-allowed'
           } else if (isSelected) {
             cls = 'bg-accent text-white cursor-pointer'
           } else if (isToday) {
             cls =
-              'bg-white text-textmain border border-accent cursor-pointer hover:bg-surface'
+              'bg-white/10 text-white border border-accent cursor-pointer hover:bg-white/15'
           } else {
-            cls = 'bg-white text-textmain cursor-pointer hover:bg-surface'
+            cls = 'bg-white/10 text-white cursor-pointer hover:bg-white/15'
           }
 
           return (
-            <button
+            <motion.button
               key={dateStr}
               type="button"
               disabled={isPast}
               onClick={() => {
                 if (!isPast) onSelect(dateStr)
               }}
+              whileTap={tap}
               className={`h-11 flex items-center justify-center rounded-lg text-sm font-medium transition-colors duration-200 ${cls}`}
             >
               {d}
-            </button>
+            </motion.button>
           )
         })}
       </div>
