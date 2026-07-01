@@ -49,7 +49,7 @@ function MeasurementDetailPage() {
   const { toast } = useUI()
 
   const [view, setView] = useState('A')
-  const [gender, setGender] = useState('erkek')
+  const [side, setSide] = useState('anterior')
   const [activePoint, setActivePoint] = useState(null)
 
   const m = measurements.find((x) => x.id === measurementId)
@@ -190,31 +190,37 @@ function MeasurementDetailPage() {
         {/* GÖRÜNÜM B — Vücut silüeti */}
         {view === 'B' && (
           <div>
-            {/* Cinsiyet toggle */}
+            {/* Ön / Arka toggle */}
             <div className="flex bg-surface rounded-full p-1 mb-2">
               <button
                 type="button"
-                onClick={() => setGender('erkek')}
+                onClick={() => {
+                  setSide('anterior')
+                  setActivePoint(null)
+                }}
                 className={`flex-1 h-11 rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
-                  gender === 'erkek' ? 'bg-accent text-white' : 'text-textsub'
+                  side === 'anterior' ? 'bg-accent text-white' : 'text-textsub'
                 }`}
               >
-                Erkek
+                Ön
               </button>
               <button
                 type="button"
-                onClick={() => setGender('kadın')}
+                onClick={() => {
+                  setSide('posterior')
+                  setActivePoint(null)
+                }}
                 className={`flex-1 h-11 rounded-full text-sm font-semibold cursor-pointer transition-colors duration-200 ${
-                  gender === 'kadın' ? 'bg-accent text-white' : 'text-textsub'
+                  side === 'posterior' ? 'bg-accent text-white' : 'text-textsub'
                 }`}
               >
-                Kadın
+                Arka
               </button>
             </div>
 
             <BodySilhouette
-              points={bodyMeasurements}
-              gender={gender}
+              measurements={bodyMeasurements}
+              side={side}
               activePoint={activePoint}
               onPointClick={handlePointClick}
             />

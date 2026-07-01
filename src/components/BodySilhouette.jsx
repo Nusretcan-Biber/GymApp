@@ -1,96 +1,75 @@
-// Görünüm B — basit SVG insan silüeti. Ölçülen bölgeler accent nokta ile işaretlenir.
-// Bölge → koordinat eşlemesi (viewBox 0 0 200 440), Doc 09 tablosu temel alındı.
-const BODY_POINTS = {
-  kol: { x: 58, y: 150 },
-  gogus: { x: 100, y: 135 },
-  karin: { x: 100, y: 185 },
-  bel: { x: 100, y: 210 },
-  kalca: { x: 100, y: 245 },
-  bacak: { x: 82, y: 310 },
-  baldir: { x: 82, y: 390 },
+// Görünüm B — react-body-highlighter ile gerçekçi anatomik vücut modeli.
+// Ölçülen bölgeler ilgili kas grubu highlight edilerek gösterilir; dokununca değer chip'i açılır.
+import Model from 'react-body-highlighter'
+
+// Ölçüm bölgesi (bodyPart) → react-body-highlighter kas slug'ı.
+const MUSCLE_MAP = {
+  kol: 'biceps',
+  gogus: 'chest',
+  karin: 'abs',
+  bel: 'obliques',
+  kalca: 'gluteal',
+  bacak: 'quadriceps',
+  baldir: 'calves',
 }
 
-// Erkek silüeti: geniş omuz, dar bel.
-const MALE_BODY =
-  'M78,62 L64,74 L58,150 L68,152 L76,92 L82,160 L78,250 L76,430 ' +
-  'L90,430 L96,260 L100,250 L104,260 L110,430 L124,430 L122,250 ' +
-  'L118,160 L124,92 L132,152 L142,150 L136,74 L122,62 Z'
+// Ters harita: kas slug'ı → ölçüm bölgesi (onClick için).
+const MUSCLE_TO_PART = Object.fromEntries(
+  Object.entries(MUSCLE_MAP).map(([part, muscle]) => [muscle, part]),
+)
 
-// Kadın silüeti: dar omuz, dar bel, geniş kalça (minör fark).
-const FEMALE_BODY =
-  'M82,62 L70,74 L62,150 L70,152 L78,92 L80,158 L74,250 L78,430 ' +
-  'L90,430 L96,262 L100,252 L104,262 L110,430 L122,430 L126,250 ' +
-  'L120,158 L122,92 L130,152 L138,150 L130,74 L118,62 Z'
+function BodySilhouette({
+  measurements = [],
+  side = 'anterior',
+  activePoint = null,
+  onPointClick,
+}) {
+  // Ölçülen ve kas eşlemesi olan bölgeler → Model data'sı.
+  const data = measurements
+    .filter((m) => MUSCLE_MAP[m.bodyPart])
+    .map((m) => ({
+      name: m.key,
+      muscles: [MUSCLE_MAP[m.bodyPart]],
+      frequency: m.bodyPart === activePoint ? 2 : 1,
+    }))
 
-function BodySilhouette({ points = [], gender = 'erkek', activePoint = null, onPointClick }) {
-  const isFemale = gender === 'kadın'
-  const bodyPath = isFemale ? FEMALE_BODY : MALE_BODY
+  const active = measurements.find((m) => m.bodyPart === activePoint) || null
 
-  const active = points.find((p) => p.bodyPart === activePoint) || null
-  const activeCoord = active ? BODY_POINTS[active.bodyPart] : null
-
-  // Baloncuk yatay konumu — kenarlara taşmayı engelle.
-  const bubbleW = 132
-  const bubbleX = activeCoord
-    ? Math.min(Math.max(activeCoord.x - bubbleW / 2, 4), 200 - bubbleW - 4)
-    : 0
-  const bubbleY = activeCoord ? Math.max(activeCoord.y - 52, 2) : 0
+  const handleClick = ({ muscle }) => {
+    const bodyPart = MUSCLE_TO_PART[muscle]
+    if (!bodyPart) return
+    // Sadece bu ölçümde mevcut olan bölgeler tıklanabilir.
+    if (measurements.some((m) => m.bodyPart === bodyPart)) {
+      onPointClick && onPointClick(bodyPart)
+    }
+  }
 
   return (
-    <svg
-      viewBox="0 0 200 440"
-      className="w-full h-[55vh] max-h-[460px]"
-      role="img"
-      aria-label="Vücut silüeti"
-    >
-      {/* Baş */}
-      <circle cx="100" cy="44" r="18" fill="#D0D0D0" stroke="#BDBDBD" strokeWidth="1.5" />
-      {/* Gövde + kollar + bacaklar */}
-      <path d={bodyPath} fill="#D0D0D0" stroke="#BDBDBD" strokeWidth="1.5" strokeLinejoin="round" />
-
-      {/* Ölçülmüş bölge noktaları */}
-      {points.map((p) => {
-        const coord = BODY_POINTS[p.bodyPart]
-        if (!coord) return null
-        const isActive = p.bodyPart === activePoint
-        return (
-          <g key={p.bodyPart} className="cursor-pointer">
-            {isActive && (
-              <circle
-                cx={coord.x}
-                cy={coord.y}
-                r="11"
-                fill="none"
-                stroke="#E94560"
-                strokeWidth="2"
-                opacity="0.4"
-              />
-            )}
-            <circle
-              cx={coord.x}
-              cy={coord.y}
-              r={isActive ? 8 : 5}
-              fill="#E94560"
-              stroke="#fff"
-              strokeWidth="1.5"
-              className="cursor-pointer"
-              onClick={() => onPointClick && onPointClick(p.bodyPart)}
-            />
-          </g>
-        )
-      })}
-
-      {/* Baloncuk — aktif nokta bilgisi */}
-      {active && activeCoord && (
-        <foreignObject x={bubbleX} y={bubbleY} width={bubbleW} height={44}>
-          <div className="flex h-full items-center justify-center rounded-lg bg-white px-2 shadow-lg">
-            <span className="text-center text-xs font-semibold text-accent leading-tight">
+    <div className="relative flex flex-col items-center">
+      {/* Değer chip'i — modelin üstünde, ortalı */}
+      <div className="mb-2 flex min-h-[44px] items-center justify-center">
+        {active ? (
+          <div className="rounded-lg bg-white px-4 py-2 shadow-lg">
+            <span className="text-sm font-semibold text-accent">
               {active.key}: {active.value} {active.unit}
             </span>
           </div>
-        </foreignObject>
-      )}
-    </svg>
+        ) : (
+          <div className="rounded-lg bg-surface px-4 py-2">
+            <span className="text-sm text-textsub">Bir bölgeye dokunun</span>
+          </div>
+        )}
+      </div>
+
+      <Model
+        data={data}
+        type={side}
+        onClick={handleClick}
+        highlightedColors={['#E94560', '#C0392B']}
+        bodyColor="#D0D0D0"
+        style={{ width: '58%', maxWidth: '260px', cursor: 'pointer' }}
+      />
+    </div>
   )
 }
 
