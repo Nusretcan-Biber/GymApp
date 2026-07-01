@@ -87,7 +87,7 @@ function HomePage() {
         </motion.div>
 
         {/* 4 kart */}
-        <div className="mt-4 grid grid-cols-2 gap-3">
+        <div className="mt-4 grid grid-cols-2 gap-3 auto-rows-fr">
           {/* Antrenman */}
           <motion.div
             variants={item}
