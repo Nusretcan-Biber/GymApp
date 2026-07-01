@@ -71,7 +71,7 @@ function MeasurementsPage() {
         <div className="px-4 py-4">
           {/* Tarih filtresi — koyu cam */}
           <div className="flex items-end gap-2 mb-4">
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <label className="block text-xs text-white/60 mb-1">
                 Başlangıç
               </label>
@@ -84,7 +84,7 @@ function MeasurementsPage() {
                 className="w-full h-11 rounded-lg border border-white/20 bg-white/10 px-3 text-sm text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
               />
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <label className="block text-xs text-white/60 mb-1">Bitiş</label>
               <input
                 type="date"
