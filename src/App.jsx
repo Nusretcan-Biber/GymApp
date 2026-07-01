@@ -53,13 +53,15 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-100">
-      <div
-        className="relative bg-base overflow-hidden"
-        style={{ width: '390px', height: '844px', maxHeight: '100vh' }}
-      >
+    <div className="flex justify-center items-center min-h-[100dvh] bg-base sm:bg-gray-100">
+      {/* Mobilde ekranı tam doldurur (w-full + 100dvh); sm+ masaüstünde telefon maketi. */}
+      <div className="relative bg-base overflow-hidden w-full h-[100dvh] sm:w-[390px] sm:h-[844px] sm:max-h-[100vh] sm:rounded-[2.25rem] sm:shadow-2xl">
         <UIProvider>
-          <div id="app-scroll" className="absolute inset-0 overflow-y-auto bg-base">
+          <div
+            id="app-scroll"
+            className="absolute inset-0 overflow-y-auto bg-base"
+            style={{ paddingTop: 'env(safe-area-inset-top)' }}
+          >
             <AnimatedRoutes />
           </div>
           <BottomNav />

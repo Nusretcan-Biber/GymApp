@@ -29,6 +29,18 @@
   --c-textsub:   107 114 128; /* #6B7280 */
 }
 
+@layer base {
+  /* Yükseklik zinciri + koyu taban (React mount öncesi beyaz flaş olmasın) */
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background-color: rgb(var(--c-base));
+  }
+}
+
 @layer components {
   /* AURORA GLASS — cam yüzeyler (tek kaynak) */
   .glass {
