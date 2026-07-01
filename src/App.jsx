@@ -55,11 +55,11 @@ function App() {
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <div
-        className="relative bg-white overflow-hidden"
+        className="relative bg-surface overflow-hidden"
         style={{ width: '390px', height: '844px', maxHeight: '100vh' }}
       >
         <UIProvider>
-          <div id="app-scroll" className="absolute inset-0 bottom-16 overflow-y-auto">
+          <div id="app-scroll" className="absolute inset-0 bottom-16 overflow-y-auto bg-surface">
             <AnimatedRoutes />
           </div>
           <BottomNav />
