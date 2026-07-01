@@ -49,14 +49,14 @@ function BodySilhouette({
       {/* Değer chip'i — modelin üstünde, ortalı */}
       <div className="mb-2 flex min-h-[44px] items-center justify-center">
         {active ? (
-          <div className="rounded-lg bg-white px-4 py-2 shadow-lg">
+          <div className="glass rounded-lg px-4 py-2">
             <span className="text-sm font-semibold text-accent">
               {active.key}: {active.value} {active.unit}
             </span>
           </div>
         ) : (
-          <div className="rounded-lg bg-surface px-4 py-2">
-            <span className="text-sm text-textsub">Bir bölgeye dokunun</span>
+          <div className="rounded-lg bg-white/10 px-4 py-2">
+            <span className="text-sm text-white/60">Bir bölgeye dokunun</span>
           </div>
         )}
       </div>
@@ -65,8 +65,8 @@ function BodySilhouette({
         data={data}
         type={side}
         onClick={handleClick}
-        highlightedColors={['#FF5A1F', '#D64500']}
-        bodyColor="#D0D0D0"
+        highlightedColors={['#7C5CFF', '#A78BFA']}
+        bodyColor="#3A3A44"
         style={{ width: '58%', maxWidth: '260px', cursor: 'pointer' }}
       />
     </div>
